@@ -1,0 +1,1944 @@
+@font-face {
+  font-family: Anek;
+  src: url(fonts/anek-latin.woff2) format('woff2');
+  font-weight: 400 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  ascent-override: 95%;
+  descent-override: 36%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2009, U+200B, U+2013-2014,
+    U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+@font-face {
+  font-family: Anek-devanagari;
+  src: url(fonts/anek-devanagari.woff2) format('woff2');
+  font-weight: 400 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  ascent-override: 95%;
+  descent-override: 36%;
+  line-gap-override: 0%;
+  unicode-range: U+900-97F, U+200B-200D, U+2044, U+25CC, U+A8FB;
+}
+@font-face {
+  font-family: Anek-bangla;
+  src: url(fonts/anek-bangla.woff2) format('woff2');
+  font-weight: 400 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  ascent-override: 95%;
+  descent-override: 36%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+964-965, U+980-983, U+985-98C, U+98F-990, U+993-9A8, U+9AA-9B0, U+9B2, U+9B6-9B9, U+9BC-9C4, U+9C7-9C8, U+9CB-9CE, U+9D7, U+9DC-9DD, U+9DF-9E3,
+    U+9E6-9F3, U+9F7-9FA, U+9FC, U+200B-200D, U+25CC;
+}
+@font-face {
+  font-family: Anek-gujarati;
+  src: url(fonts/anek-gujarati.woff2) format('woff2');
+  font-weight: 400 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  ascent-override: 95%;
+  descent-override: 36%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+964-965, U+A81-A83, U+A85-A8D, U+A8F-A91, U+A93-AA8, U+AAA-AB0, U+AB2-AB3, U+AB5-AB9, U+ABC-AC5, U+AC7-AC9, U+ACB-ACD, U+AD0, U+AE0-AE3,
+    U+AE6-AF1, U+AF9, U+200B-200D, U+25CC;
+}
+@font-face {
+  font-family: Anek-gurmukhi;
+  src: url(fonts/anek-gurmukhi.woff2) format('woff2');
+  font-weight: 400 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  ascent-override: 95%;
+  descent-override: 36%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+964-965, U+A01-A03, U+A05-A0A, U+A0F-A10, U+A13-A28, U+A2A-A30, U+A32-A33, U+A35-A36, U+A38-A39, U+A3C, U+A3E-A42, U+A47-A48, U+A4B-A4D, U+A51,
+    U+A59-A5C, U+A5E, U+A66-A75, U+200B-200D, U+25CC, U+262C;
+}
+@font-face {
+  font-family: Anek-kannada;
+  src: url(fonts/anek-kannada.woff2) format('woff2');
+  font-weight: 400 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  ascent-override: 95%;
+  descent-override: 36%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+964-965, U+C80-C8C, U+C8E-C90, U+C92-CA8, U+CAA-CB3, U+CB5-CB9, U+CBC-CC4, U+CC6-CC8, U+CCA-CCD, U+CD5-CD6, U+CDE, U+CE0-CE3, U+CE6-CEF,
+    U+CF1-CF2, U+200B-200D, U+25CC;
+}
+@font-face {
+  font-family: Anek-malayalam;
+  src: url(fonts/anek-malayalam.woff2) format('woff2');
+  font-weight: 400 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  ascent-override: 95%;
+  descent-override: 36%;
+  line-gap-override: 0%;
+  unicode-range: U+307, U+D00-D0C, U+D0E-D10, U+D12-D44, U+D46-D48, U+D4A-D4F, U+D54-D63, U+D66-D7F, U+200B-200D, U+25CC;
+}
+@font-face {
+  font-family: Anek-odia;
+  src: url(fonts/anek-odia.woff2) format('woff2');
+  font-weight: 400 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  ascent-override: 95%;
+  descent-override: 36%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+964-965, U+B01-B03, U+B05-B0C, U+B0F-B10, U+B13-B28, U+B2A-B30, U+B32-B33, U+B35-B39, U+B3C-B44, U+B47-B48, U+B4B-B4D, U+B56-B57, U+B5C-B5D,
+    U+B5F-B63, U+B66-B77, U+200B-200D, U+25CC;
+}
+@font-face {
+  font-family: Anek-tamil;
+  src: url(fonts/anek-tamil.woff2) format('woff2');
+  font-weight: 400 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  ascent-override: 95%;
+  descent-override: 36%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+B82-B83, U+B85-B8A, U+B8E-B90, U+B92-B95, U+B99-B9A, U+B9C, U+B9E-B9F, U+BA3-BA4, U+BA8-BAA, U+BAE-BB9, U+BBE-BC2, U+BC6-BC8, U+BCA-BCD, U+BD0,
+    U+BD7, U+BE6-BFA, U+200B-200D, U+25CC;
+}
+@font-face {
+  font-family: Anek-telugu;
+  src: url(fonts/anek-telugu.woff2) format('woff2');
+  font-weight: 400 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  ascent-override: 95%;
+  descent-override: 36%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+C00-C03, U+C05-C0C, U+C0E-C10, U+C12-C28, U+C2A-C39, U+C3D-C44, U+C46-C48, U+C4A-C4D, U+C55-C56, U+C58-C5A, U+C60-C63, U+C66-C6F, U+200B-200D,
+    U+25CC;
+}
+@font-face {
+  font-family: Anek-naskh;
+  src: url(fonts/naskh.woff2) format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+  ascent-override: 84%;
+  descent-override: 60%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+600-6FF, U+750-77F, U+870-88E, U+890-891, U+898-8E1, U+8E3-8FF, U+200C-200E, U+2010, U+204F, U+2E41, U+FB50-FBC2, U+FBD3-FD8F, U+FD92-FDC7,
+    U+FDCF, U+FDF0-FDFF, U+FE70-FE74, U+FE76-FEFC, U+10EFD-10EFF;
+}
+@font-face {
+  font-family: Head-devanagari;
+  src: url(fonts/head-devanagari.woff2) format('woff2');
+  font-display: swap;
+  ascent-override: 92%;
+  descent-override: 34%;
+  line-gap-override: 0%;
+  unicode-range: U+900-97F, U+200B-200D, U+2044, U+25CC, U+A8FB;
+}
+@font-face {
+  font-family: Head-bangla;
+  src: url(fonts/head-bangla.woff2) format('woff2');
+  font-display: swap;
+  ascent-override: 92%;
+  descent-override: 34%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+964-965, U+980-983, U+985-98C, U+98F-990, U+993-9A8, U+9AA-9B0, U+9B2, U+9B6-9B9, U+9BC-9C4, U+9C7-9C8, U+9CB-9CE, U+9D7, U+9DC-9DD, U+9DF-9E3,
+    U+9E6-9F3, U+9F7-9FA, U+9FC, U+200B-200D, U+25CC;
+}
+@font-face {
+  font-family: Head-tamil;
+  src: url(fonts/head-tamil.woff2) format('woff2');
+  font-display: swap;
+  ascent-override: 92%;
+  descent-override: 34%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+B82-B83, U+B85-B8A, U+B8E-B90, U+B92-B95, U+B99-B9A, U+B9C, U+B9E-B9F, U+BA3-BA4, U+BA8-BAA, U+BAE-BB9, U+BBE-BC2, U+BC6-BC8, U+BCA-BCD, U+BD0,
+    U+BD7, U+BE6-BFA, U+200B-200D, U+25CC;
+}
+@font-face {
+  font-family: Head-malayalam;
+  src: url(fonts/head-malayalam.woff2) format('woff2');
+  font-display: swap;
+  ascent-override: 92%;
+  descent-override: 34%;
+  line-gap-override: 0%;
+  unicode-range: U+307, U+D00-D0C, U+D0E-D10, U+D12-D44, U+D46-D48, U+D4A-D4F, U+D54-D63, U+D66-D7F, U+200B-200D, U+25CC;
+}
+@font-face {
+  font-family: Head-telugu;
+  src: url(fonts/head-telugu.woff2) format('woff2');
+  font-display: swap;
+  ascent-override: 92%;
+  descent-override: 34%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+C00-C03, U+C05-C0C, U+C0E-C10, U+C12-C28, U+C2A-C39, U+C3D-C44, U+C46-C48, U+C4A-C4D, U+C55-C56, U+C58-C5A, U+C60-C63, U+C66-C6F, U+200B-200D,
+    U+25CC;
+}
+@font-face {
+  font-family: Head-kannada;
+  src: url(fonts/head-kannada.woff2) format('woff2');
+  font-display: swap;
+  ascent-override: 92%;
+  descent-override: 34%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+964-965, U+C80-C8C, U+C8E-C90, U+C92-CA8, U+CAA-CB3, U+CB5-CB9, U+CBC-CC4, U+CC6-CC8, U+CCA-CCD, U+CD5-CD6, U+CDE, U+CE0-CE3, U+CE6-CEF,
+    U+CF1-CF2, U+200B-200D, U+25CC;
+}
+@font-face {
+  font-family: Head-gujarati;
+  src: url(fonts/head-gujarati.woff2) format('woff2');
+  font-display: swap;
+  ascent-override: 92%;
+  descent-override: 34%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+964-965, U+A81-A83, U+A85-A8D, U+A8F-A91, U+A93-AA8, U+AAA-AB0, U+AB2-AB3, U+AB5-AB9, U+ABC-AC5, U+AC7-AC9, U+ACB-ACD, U+AD0, U+AE0-AE3,
+    U+AE6-AF1, U+AF9, U+200B-200D, U+25CC;
+}
+@font-face {
+  font-family: Head-gurmukhi;
+  src: url(fonts/head-gurmukhi.woff2) format('woff2');
+  font-display: swap;
+  ascent-override: 92%;
+  descent-override: 34%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+964-965, U+A01-A03, U+A05-A0A, U+A0F-A10, U+A13-A28, U+A2A-A30, U+A32-A33, U+A35-A36, U+A38-A39, U+A3C, U+A3E-A42, U+A47-A48, U+A4B-A4D, U+A51,
+    U+A59-A5C, U+A5E, U+A66-A75, U+200B-200D, U+25CC, U+262C;
+}
+@font-face {
+  font-family: Head;
+  src: url(fonts/head-latin.woff2) format('woff2');
+  font-display: swap;
+  ascent-override: 95%;
+  descent-override: 32%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2009, U+200B, U+2013-2014,
+    U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+@font-face {
+  font-family: Names;
+  src: url(fonts/names-devanagari.woff2) format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  ascent-override: 95%;
+  descent-override: 36%;
+  line-gap-override: 0%;
+  unicode-range: U+902, U+915, U+920, U+923, U+925, U+926, U+928, U+92A, U+92E, U+930, U+932, U+939, U+93E, U+93F, U+940, U+947, U+948, U+94B, U+94D;
+}
+@font-face {
+  font-family: Names;
+  src: url(fonts/names-bangla.woff2) format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  ascent-override: 95%;
+  descent-override: 36%;
+  line-gap-override: 0%;
+  unicode-range: U+982, U+985, U+9AC, U+9AE, U+9AF, U+9B2, U+9B8, U+9BC, U+9BE, U+9C0;
+}
+@font-face {
+  font-family: Names;
+  src: url(fonts/names-telugu.woff2) format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  ascent-override: 95%;
+  descent-override: 36%;
+  line-gap-override: 0%;
+  unicode-range: U+C17, U+C24, U+C32, U+C41, U+C46;
+}
+@font-face {
+  font-family: Names;
+  src: url(fonts/names-tamil.woff2) format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  ascent-override: 95%;
+  descent-override: 36%;
+  line-gap-override: 0%;
+  unicode-range: U+BA4, U+BAE, U+BB4, U+BBF, U+BCD;
+}
+@font-face {
+  font-family: Names;
+  src: url(fonts/names-gujarati.woff2) format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  ascent-override: 95%;
+  descent-override: 36%;
+  line-gap-override: 0%;
+  unicode-range: U+A97, U+A9C, U+AA4, U+AB0, U+ABE, U+AC0, U+AC1;
+}
+@font-face {
+  font-family: Names;
+  src: url(fonts/names-kannada.woff2) format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  ascent-override: 95%;
+  descent-override: 36%;
+  line-gap-override: 0%;
+  unicode-range: U+C95, U+CA1, U+CA8, U+CCD;
+}
+@font-face {
+  font-family: Names;
+  src: url(fonts/names-odia.woff2) format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  ascent-override: 95%;
+  descent-override: 36%;
+  line-gap-override: 0%;
+  unicode-range: U+B06, U+B13, U+B21, U+B3C, U+B3F;
+}
+@font-face {
+  font-family: Names;
+  src: url(fonts/names-malayalam.woff2) format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  ascent-override: 95%;
+  descent-override: 36%;
+  line-gap-override: 0%;
+  unicode-range: U+D02, U+D2E, U+D2F, U+D32, U+D33, U+D3E;
+}
+@font-face {
+  font-family: Names;
+  src: url(fonts/names-gurmukhi.woff2) format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  ascent-override: 95%;
+  descent-override: 36%;
+  line-gap-override: 0%;
+  unicode-range: U+A1C, U+A2A, U+A2C, U+A3E, U+A40, U+A70;
+}
+@font-face {
+  font-family: Names;
+  src: url(fonts/names-naskh.woff2) format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  ascent-override: 84%;
+  descent-override: 60%;
+  line-gap-override: 0%;
+  unicode-range: U+627, U+62F, U+631, U+648;
+}
+/* each language brings one font file of its own */
+:is(html[lang='hi'], html[lang='mr'], html[lang='mai'], html[lang='ne'], html[lang='kok']) {
+  --script: Anek-devanagari;
+  --head: Head-devanagari;
+}
+:is(html[lang='bn'], html[lang='as']) {
+  --script: Anek-bangla;
+  --head: Head-bangla;
+}
+:is(html[lang='gu']) {
+  --script: Anek-gujarati;
+  --head: Head-gujarati;
+}
+:is(html[lang='pa']) {
+  --script: Anek-gurmukhi;
+  --head: Head-gurmukhi;
+}
+:is(html[lang='kn']) {
+  --script: Anek-kannada;
+  --head: Head-kannada;
+}
+:is(html[lang='ml']) {
+  --script: Anek-malayalam;
+  --head: Head-malayalam;
+}
+:is(html[lang='or']) {
+  --script: Anek-odia;
+  --head: Anek-odia;
+}
+:is(html[lang='ta']) {
+  --script: Anek-tamil;
+  --head: Head-tamil;
+}
+:is(html[lang='te']) {
+  --script: Anek-telugu;
+  --head: Head-telugu;
+}
+:is(html[lang='ur']) {
+  --script: Anek-naskh;
+  --head: Anek-naskh;
+}
+/* Verdia's look: turmeric-washed paper, brown brush lettering and paintings from the 1800s. Green marks what to press. */
+:root {
+  color-scheme: light;
+  --wall: #fae9b2;
+  --print: url(art/print.webp) 0 calc(-1 * var(--top)) / 720px var(--wall); /* leaves, fruits and vegetables pressed into the paper */
+  --bg: #fdf6dd;
+  --card: #fffbec;
+  --ink: #47220f;
+  --mute: #74543a;
+  --line: #e9d8a8;
+  --acc: #47220f;
+  --leaf: #4a7020;
+  --top: 74px;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    450 17px/1.38 var(--script, Anek),
+    Anek,
+    system-ui,
+    'Nirmala UI',
+    sans-serif;
+  display: grid;
+  grid-template: var(--top) minmax(0, 1fr) / minmax(0, 1fr) 392px;
+}
+a {
+  color: var(--acc);
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+:focus-visible {
+  outline: 3px solid var(--acc);
+  outline-offset: 2px;
+}
+[tabindex='-1']:focus {
+  outline: none;
+}
+h1,
+h2,
+.line,
+.brush {
+  font-family: var(--head, Head), Head, var(--script, Anek), Anek, system-ui, 'Nirmala UI', sans-serif;
+  font-weight: 400;
+}
+:is([lang='or'], [lang='ur']) :is(h1, h2, .line, .brush) {
+  font-weight: 700;
+}
+h2 {
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+[hidden] {
+  display: none !important;
+}
+header {
+  grid-area: 1/1/2/-1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px 0 26px;
+  background: var(--print);
+  background-position: 0 0;
+  z-index: 6;
+}
+#brand {
+  flex: none;
+}
+#brand img {
+  display: block;
+  height: 54px;
+  width: auto;
+  margin-top: -9px;
+}
+#tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+header svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+#menu {
+  display: flex;
+  align-self: stretch;
+  gap: 6px;
+  margin: 0 auto;
+}
+#menu button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 15px;
+  font-weight: 550;
+  font-size: 19px;
+  font-stretch: 94%;
+  white-space: nowrap;
+}
+#menu button::after {
+  content: '';
+  position: absolute;
+  inset: auto 13px 13px;
+  height: 4px;
+  border-radius: 3px 5px 2px 6px;
+  background: var(--leaf);
+  transform: scaleX(0) rotate(-0.6deg);
+  transform-origin: left;
+}
+#menu button:hover,
+#menu [aria-current] {
+  color: var(--leaf);
+}
+#menu [aria-current]::after {
+  transform: rotate(-0.6deg);
+  transition: transform 0.3s ease-out;
+}
+#menu[inert] {
+  visibility: hidden;
+}
+#lang,
+#say {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 10px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+#lang span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#say[aria-pressed='true'] {
+  background: var(--leaf);
+  color: #fffdf2;
+  border-radius: 8px;
+}
+#tell {
+  position: fixed;
+  z-index: 9;
+  inset: calc(var(--top) + 12px) 18px auto auto;
+  max-width: 340px;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+}
+[dir='rtl'] #tell {
+  inset: calc(var(--top) + 12px) auto auto 18px;
+}
+.stage {
+  position: relative;
+  overflow: hidden;
+  background: var(--acc);
+}
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+/* while the field grows */
+#msg {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+  font-size: 21px;
+  font-weight: 550;
+  background: var(--print);
+  transition:
+    opacity 0.9s 0.15s,
+    visibility 0s 1.1s;
+}
+#msg img {
+  height: min(46vh, 300px);
+}
+#msg.off {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+#veil {
+  position: absolute;
+  inset: 0;
+  background: var(--wall);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s;
+}
+#veil.on {
+  opacity: 1;
+}
+#walk {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  direction: ltr;
+  display: grid;
+  grid-template-columns: repeat(3, 46px);
+  gap: 4px;
+}
+#walk button {
+  height: 46px;
+  border-radius: 8px;
+  background: #fdf6ddf0;
+  color: var(--ink);
+  display: grid;
+  place-content: center;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#walk button:first-child {
+  grid-column: 2;
+}
+#walk button:nth-child(2) {
+  grid-column: 1;
+}
+#walk button:active {
+  background: var(--leaf);
+  color: #fffdf2;
+}
+#walk svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+#hint {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  margin: 0;
+  padding: 8px 13px;
+  border-radius: 8px;
+  background: #fdf6ddf0;
+  color: var(--ink);
+  font-size: 15px;
+  pointer-events: none;
+  transition: opacity 0.6s;
+  max-width: calc(100% - 28px);
+}
+#lift {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  min-height: 46px;
+  padding: 0 16px 0 12px;
+  border-radius: 8px;
+  background: var(--leaf);
+  color: #fffdf2;
+  font-weight: 700;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#lift svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.4s;
+}
+.up #lift svg {
+  transform: rotate(180deg);
+}
+.up #walk {
+  display: none;
+}
+/* names over the fields, seen from above */
+#plots {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+#plots button {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: auto;
+  will-change: transform;
+  animation: name 0.5s both;
+}
+#plots button.gone {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+#plots button::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - 6px);
+  top: 100%;
+  border: 6px solid transparent;
+  border-top-color: var(--card);
+  border-bottom: 0;
+}
+#plots button:hover {
+  background: var(--leaf);
+  color: #fffdf2;
+}
+#plots button:hover::after {
+  border-top-color: var(--leaf);
+}
+@keyframes name {
+  from {
+    opacity: 0;
+  }
+}
+/* last picture of the flight, melting into the field below */
+#fly {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+#fly.on {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1.12);
+  filter: blur(3px);
+  transition:
+    transform 1.1s ease-out,
+    filter 0.5s;
+}
+#fly.out {
+  opacity: 0;
+  visibility: visible;
+  transform: scale(1.5);
+  filter: blur(14px);
+  transition:
+    transform 0.9s ease-out,
+    filter 0.9s,
+    opacity 0.8s;
+}
+body:not([data-view='field']) :is(#hint, #walk, #lift, #plots) {
+  display: none;
+}
+#hint.off {
+  opacity: 0;
+}
+aside {
+  display: flex;
+  flex-direction: column;
+  border-inline-start: 1px solid var(--line);
+  overflow: hidden;
+}
+.page {
+  flex: 1;
+  overflow: auto;
+  padding: 14px 18px 16px;
+}
+.page section {
+  margin-bottom: 22px;
+}
+.page h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 14px 0 6px;
+}
+.pickrow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 48px;
+  text-align: start;
+}
+.pickrow .pic {
+  width: 64px;
+  height: 52px;
+}
+.pickrow b {
+  font-size: 29px;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  font-family: var(--head, Head), Head, var(--script, Anek), Anek, sans-serif;
+  font-weight: 400;
+}
+:is([lang='ta'], [lang='ml'], [lang='te'], [lang='kn']) .pickrow b {
+  font-size: 23px;
+}
+.pickrow b,
+.pickrow small {
+  display: block;
+}
+.pickrow small {
+  color: var(--mute);
+  font-size: 15px;
+}
+#where {
+  display: block;
+  margin-bottom: 14px;
+}
+.pickrow .more {
+  color: var(--acc);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#crop {
+  margin-bottom: 18px;
+}
+#soil {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+#soil label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+  padding-top: 4px;
+}
+#soil input {
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--c);
+  cursor: pointer;
+}
+#soil input:checked {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+#soil {
+  margin-bottom: 6px;
+}
+#soil :checked + span {
+  font-weight: 700;
+}
+.wheels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 10px;
+}
+.wheels .dial {
+  margin-bottom: 4px;
+}
+#growth {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 2px 18px;
+  align-items: center;
+}
+#growth .wheel {
+  grid-row: 1/3;
+}
+#growth p {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+  align-self: end;
+}
+#growth .note {
+  align-self: start;
+}
+#growth .read {
+  inset: 20%;
+}
+#growth .read svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.wheels.two {
+  grid-template-columns: repeat(2, 114px);
+  justify-content: space-evenly;
+  margin-top: 14px;
+}
+.dial {
+  text-align: center;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+}
+.dial h3 {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 7px;
+  align-self: end;
+  overflow-wrap: anywhere;
+}
+.wheel {
+  position: relative;
+  width: 100%;
+  max-width: 114px;
+  aspect-ratio: 1;
+  margin: auto;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.wheel:active {
+  cursor: grabbing;
+}
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  -webkit-mask: radial-gradient(closest-side, #0000 70%, #000 71%);
+  mask: radial-gradient(closest-side, #0000 70%, #000 71%);
+}
+.knob {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  margin: -14px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  box-shadow: 0 1px 5px #0008;
+}
+.read {
+  position: absolute;
+  inset: 18%;
+  display: grid;
+  place-content: center;
+  line-height: 1.12;
+  pointer-events: none;
+  direction: ltr;
+}
+.read b {
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.read span {
+  font-size: 13px;
+  color: var(--mute);
+}
+.dial p {
+  margin: 2px 0 0;
+  line-height: 1.25;
+  font-weight: 700;
+  font-size: 15px;
+}
+.link {
+  min-height: 44px;
+  color: var(--acc);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-align: start;
+}
+.note {
+  color: var(--mute);
+  font-size: 14px;
+  margin: 0;
+}
+.crops {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.crops button {
+  text-align: start;
+  font-size: 15px;
+  line-height: 1.2;
+}
+.pic {
+  display: block;
+  background: #eadcae center/cover;
+  border-radius: 8px;
+}
+.crops .pic {
+  aspect-ratio: 1.25;
+  margin-bottom: 5px;
+}
+[aria-pressed='true'] > .pic {
+  box-shadow:
+    0 0 0 2px var(--bg),
+    0 0 0 5px var(--acc);
+}
+.crops [aria-pressed='true'] {
+  font-weight: 700;
+}
+.go {
+  flex: none;
+  margin: 10px 18px 14px;
+  min-height: 54px;
+  border-radius: 8px;
+  background: var(--leaf);
+  color: #fffdf2;
+  font-size: 20px;
+  font-weight: 700;
+  padding: 6px 14px;
+  line-height: 1.15;
+}
+.go:hover {
+  background: #3e6119;
+}
+#besttitle {
+  font-size: 28px;
+  line-height: 1.15;
+  margin: 2px 0 4px;
+}
+.rec {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 2px 14px;
+  width: 100%;
+  text-align: start;
+  margin-top: 16px;
+  align-content: start;
+}
+.rec .pic {
+  grid-row: 1/9;
+  width: 112px;
+  height: 92px;
+}
+.rec b {
+  font-size: 22px;
+  line-height: 1.2;
+  font-family: var(--head, Head), Head, var(--script, Anek), Anek, sans-serif;
+  font-weight: 400;
+}
+.rec em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--leaf);
+}
+.rec em.r1 {
+  color: #8a5800;
+}
+.rec em.r2 {
+  color: #a2381c;
+}
+.rec i {
+  font-style: normal;
+  color: var(--mute);
+  font-size: 15px;
+  line-height: 1.3;
+}
+.wait {
+  margin: 14px 0;
+  font-size: 17px;
+}
+.lost {
+  margin: 10px 0 0;
+  color: #8a5800;
+  font-weight: 600;
+}
+.also {
+  margin: 22px 0 10px;
+  font-size: 15px;
+}
+.ghost {
+  height: 92px;
+  border-radius: 8px;
+  background: #efe2ba;
+  margin-top: 16px;
+  animation: breathe 1.3s infinite alternate;
+}
+.ghost.big {
+  height: 158px;
+}
+@keyframes breathe {
+  to {
+    opacity: 0.45;
+  }
+}
+.out {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 20px;
+  border-radius: 8px;
+  border: 2px solid var(--acc);
+  color: var(--acc);
+  font-weight: 700;
+  font-size: 17px;
+}
+.out:hover {
+  background: #f5ebc6;
+}
+.duel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 14px;
+  margin-top: 14px;
+}
+.duel h3 {
+  font-size: 17px;
+  line-height: 1.2;
+  margin: 0;
+}
+.duel p {
+  margin: 2px 0 0;
+  color: var(--mute);
+  font-size: 15px;
+}
+.duel > div {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 5;
+}
+.duel .dry {
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: 14px;
+}
+.rec.slim {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.rec.slim .pic {
+  flex: none;
+}
+.rec.slim .pic {
+  width: 100%;
+  height: 78px;
+  margin-bottom: 7px;
+}
+.rec.slim b {
+  display: block;
+  font-size: 17px;
+}
+.rec.slim em {
+  font-size: 14px;
+  line-height: 1.3;
+  display: block;
+}
+.rec.top {
+  display: block;
+}
+.rec.top .pic {
+  width: 100%;
+  height: 158px;
+  margin-bottom: 10px;
+}
+.rec.top b {
+  font-size: 32px;
+  line-height: 1.1;
+  display: block;
+}
+.rec.top em,
+.rec.top i,
+.rec.top u {
+  display: block;
+}
+.rec i b,
+.rec.top i b {
+  display: inline;
+  font: inherit;
+  font-weight: 700;
+}
+.rec u {
+  color: var(--acc);
+  font-weight: 700;
+  text-underline-offset: 3px;
+  margin-top: 2px;
+}
+#choose {
+  position: fixed;
+  inset: var(--top) 0 0;
+  background: var(--print);
+  z-index: 5;
+  overflow: auto;
+  padding: 0 max(18px, calc(50vw - 560px)) 28px;
+}
+#choose .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 16px;
+  margin: 26px 0 20px;
+}
+#choose h1 {
+  font-size: 44px;
+  line-height: 1.12;
+  margin: 0;
+  text-wrap: balance;
+}
+#regions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+#regions button {
+  position: relative;
+  height: calc((100vh - 190px) / 2);
+  min-height: 190px;
+  max-height: 330px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #8a6a3c center/cover;
+  color: #fff;
+  text-align: start;
+}
+#regions button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0000 25%, #2e1407e0);
+}
+#regions div {
+  position: absolute;
+  inset: auto 16px 13px;
+  z-index: 1;
+}
+#regions b {
+  display: block;
+  font-size: 29px;
+  line-height: 1.15;
+  margin-bottom: 3px;
+  font-family: var(--head, Head), Head, var(--script, Anek), Anek, sans-serif;
+  font-weight: 400;
+}
+#regions span {
+  display: block;
+  font-size: 14px;
+  line-height: 1.3;
+}
+#langs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+#langs button {
+  min-height: 104px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 18px;
+  text-align: start;
+}
+#langs button:hover {
+  border-color: var(--acc);
+}
+#langs [aria-pressed='true'] {
+  border: 3px solid var(--acc);
+  padding: 8px 16px;
+}
+#langs b {
+  display: block;
+  font-family: Names, var(--script, Anek), Anek, system-ui, 'Nirmala UI', sans-serif;
+  font-stretch: 88%;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+#langs span {
+  color: var(--mute);
+  font-size: 15px;
+}
+#states {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+#states button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: start;
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 600;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+  min-height: 76px;
+}
+#states button:hover {
+  border-color: var(--acc);
+}
+#states .pic {
+  width: 82px;
+  height: 60px;
+  flex: none;
+  border-radius: 8px;
+}
+/* home: one painting, what to sow now, and four round pictures */
+.page h1 {
+  font-size: 28px;
+  line-height: 1.15;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+[data-view='home'] #menu {
+  visibility: hidden;
+}
+[data-view='home'] .stage {
+  display: none;
+}
+[data-view='home'] aside {
+  grid-area: 2/1/-1/-1;
+  border: 0;
+  background: var(--print);
+}
+[data-view='home'] .page {
+  --h: min(100vh - 330px, 46vw, 640px);
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding: 0;
+}
+#scene {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 6px;
+  height: calc(var(--h) * 1.13);
+  width: auto;
+  transform: translateX(-36%);
+}
+.sprig {
+  width: auto;
+  position: absolute;
+  z-index: -2;
+}
+#mango {
+  height: calc(var(--h) * 0.94);
+  top: -70px;
+  right: -46px;
+}
+#cotton {
+  height: calc(var(--h) * 0.92);
+  bottom: 26px;
+  left: -34px;
+}
+#top {
+  position: absolute;
+  left: 28px;
+  top: 22px;
+  width: min(47vw, 600px);
+}
+.page h1#homename {
+  font:
+    550 24px/1.2 var(--script, Anek),
+    Anek,
+    system-ui,
+    sans-serif;
+}
+.line {
+  font-size: clamp(40px, 5.3vw, 80px);
+  line-height: 1.06;
+  margin: 4px 0 0;
+  text-wrap: balance;
+}
+:is([lang='ta'], [lang='ml'], [lang='te'], [lang='kn']) .line {
+  font-size: clamp(34px, 4.3vw, 64px);
+}
+.rain {
+  font-size: 19px;
+  margin: 10px 0 0;
+}
+.rain small {
+  font-size: 14px;
+}
+#cards {
+  grid-row: 2;
+  display: flex;
+  justify-content: center;
+  gap: clamp(20px, 5vw, 76px);
+  padding: 0 20px 24px;
+}
+#cards button {
+  align-self: start;
+  width: 158px;
+  text-align: center;
+}
+#cards img {
+  display: block;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 9px;
+  border-radius: 50%;
+  outline: 2px solid var(--leaf);
+  outline-offset: 4px;
+  transition: outline-offset 0.2s;
+}
+#cards button:is(:hover, :active) img {
+  outline-width: 4px;
+  outline-offset: 2px;
+}
+#cards b {
+  display: block;
+  font-size: 23px;
+  line-height: 1.15;
+}
+#cards button:hover b {
+  color: var(--leaf);
+}
+@media (max-height: 700px) and (min-width: 861px) {
+  [data-view='home'] .page {
+    --h: min(100vh - 270px, 46vw);
+  }
+  .line {
+    font-size: 40px;
+  }
+  #cards img {
+    width: 84px;
+    height: 84px;
+  }
+}
+/* live weather */
+#live {
+  margin-top: 14px;
+}
+#sky .note:first-child {
+  margin-top: 10px;
+}
+.done {
+  margin: 12px 0 0;
+  font-weight: 600;
+  color: var(--leaf);
+}
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  text-align: center;
+  direction: ltr;
+}
+.days b {
+  display: block;
+  font-weight: 700;
+}
+.days svg {
+  width: 30px;
+  height: 24px;
+  margin: 2px 0;
+}
+.days span {
+  display: block;
+  font-size: 13px;
+  color: var(--mute);
+  white-space: nowrap;
+}
+/* crop plan */
+#plan h2 {
+  font-size: 25px;
+  line-height: 1.2;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tabs button {
+  min-height: 44px;
+  padding: 4px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  font-weight: 600;
+}
+.tabs [aria-pressed='true'] {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: #fff;
+}
+.year {
+  position: relative;
+  width: min(100%, 300px);
+  margin: 14px auto 10px;
+  direction: ltr;
+}
+.year svg {
+  display: block;
+  width: 100%;
+}
+.year text {
+  font-size: 12.5px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.year div {
+  position: absolute;
+  inset: 29%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.15;
+}
+.year div span {
+  font-size: 13px;
+  color: var(--mute);
+}
+.year div b {
+  font-size: 19px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.when {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 7px;
+  margin: 3px 0;
+  font-size: 17px;
+}
+.when i {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  margin-inline-end: 3px;
+}
+.when b {
+  font-weight: 700;
+}
+.when + .note {
+  margin-top: 8px;
+}
+.tip {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.tip svg {
+  width: 38px;
+  height: 38px;
+  padding: 8px;
+  border-radius: 50%;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  background: var(--leaf);
+}
+.tip.low svg {
+  background: #a2381c;
+}
+.tip.high svg {
+  background: #8a5800;
+}
+.tip p {
+  margin: 0;
+  line-height: 1.35;
+}
+.tip b {
+  display: block;
+  font-weight: 700;
+}
+.crops small {
+  display: block;
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 400;
+  margin-top: 2px;
+}
+#plan .crops,
+.note + .crops {
+  margin: 10px 0;
+}
+/* saved farms and the crop list */
+#farms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.plot,
+.add {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+.plot > button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: start;
+  color: var(--mute);
+  font-size: 15px;
+  line-height: 1.3;
+}
+.plot > button .pic {
+  width: 82px;
+  height: 66px;
+  flex: none;
+}
+.plot > button b {
+  display: block;
+  font-size: 19px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.plot > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 6px;
+}
+.sure {
+  background: #a2381c;
+  color: #fff;
+  border-radius: 8px;
+  padding: 0 14px;
+  text-decoration: none;
+}
+.name input {
+  flex: 1 1 130px;
+  min-height: 44px;
+  font: inherit;
+  padding: 0 12px;
+  border: 1px solid var(--mute);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+}
+.name button {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: var(--acc);
+  color: #fff;
+  font-weight: 700;
+}
+.add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 110px;
+  border: 2px dashed var(--acc);
+  color: var(--acc);
+  font-size: 18px;
+  font-weight: 700;
+}
+.add svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+#allcrops {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px 14px;
+}
+@media (max-width: 1240px) {
+  #menu svg,
+  #say span {
+    display: none;
+  }
+}
+@media (max-width: 1000px) {
+  #menu button {
+    padding: 0 8px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 860px) {
+  #walk {
+    right: 8px;
+    bottom: 8px;
+  }
+  #lift {
+    left: 8px;
+    bottom: 8px;
+    font-size: 15px;
+    max-width: calc(100% - 172px);
+    line-height: 1.2;
+    text-align: start;
+  }
+  .up #lift {
+    max-width: calc(100% - 16px);
+  }
+  #hint {
+    left: 8px;
+    top: 8px;
+    font-size: 14px;
+  }
+  #soil label {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  html,
+  body {
+    height: auto;
+  }
+  body {
+    display: block;
+  }
+  :root {
+    --top: 62px;
+    --print: url(art/print.webp) 0 calc(-1 * var(--top)) / 560px var(--wall);
+  }
+  header {
+    height: var(--top);
+    padding: 0 8px 0 14px;
+    position: sticky;
+    top: 0;
+  }
+  .stage {
+    height: 32vh;
+    position: sticky;
+    top: var(--top);
+    z-index: 3;
+  }
+  [data-view='field'] .stage {
+    height: 52vh;
+  }
+  [data-view='home'] #menu {
+    display: none;
+  }
+  body[data-view='home'] {
+    padding-bottom: 0;
+    min-height: 100dvh;
+    background: var(--wall);
+  }
+  [data-view='home'] .page {
+    --h: min(76vw, 100dvh - 500px, 520px);
+    display: block;
+    min-height: calc(100dvh - var(--top));
+    overflow: hidden;
+  }
+  #top {
+    position: static;
+    width: auto;
+    padding: 10px 20px 0;
+  }
+  .page h1#homename {
+    font-size: 20px;
+  }
+  .line {
+    font-size: clamp(34px, 10.4vw, 54px);
+  }
+  :is([lang='ta'], [lang='ml'], [lang='te'], [lang='kn']) .line {
+    font-size: clamp(27px, 7.8vw, 42px);
+  }
+  .rain {
+    font-size: 16.5px;
+    margin-top: 6px;
+  }
+  #scene {
+    position: static;
+    display: block;
+    margin: 2px auto 0;
+    transform: none;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  #mango,
+  #cotton {
+    display: none;
+  }
+  #cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 10px;
+    padding: 10px 16px calc(18px + env(safe-area-inset-bottom));
+  }
+  #cards button {
+    width: auto;
+  }
+  #cards img {
+    width: 88px;
+    height: 88px;
+    margin: 6px auto 10px;
+  }
+  #cards b {
+    font-size: 20px;
+  }
+  [data-view='best'] .stage,
+  [data-view='plan'] .stage {
+    display: none;
+  }
+  /* the menus sit under the thumb */
+  body {
+    padding-bottom: calc(66px + env(safe-area-inset-bottom));
+  }
+  #menu {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    background: var(--card);
+    border-top: 1px solid var(--line);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  #menu button {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 6px;
+    min-height: 66px;
+    padding: 8px 3px 5px;
+    white-space: normal;
+    text-align: center;
+    font-size: 12.5px;
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+  }
+  #menu button::after {
+    inset: 0 22% auto;
+  }
+  #brand img {
+    height: 45px;
+    margin-top: -7px;
+  }
+  #menu svg {
+    display: block;
+    width: 25px;
+    height: 25px;
+  }
+  #cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  #farms {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #allcrops {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 10px;
+  }
+  .add {
+    min-height: 72px;
+  }
+  aside {
+    border: 0;
+    overflow: visible;
+    display: block;
+  }
+  .page {
+    overflow: visible;
+    padding-bottom: 4px;
+  }
+  .go {
+    position: sticky;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    width: calc(100% - 36px);
+    z-index: 2;
+    box-shadow: 0 0 0 12px var(--bg);
+  }
+  #langs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  #langs button {
+    min-height: 68px;
+  }
+  #langs b {
+    font-size: 21px;
+  }
+  #states {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  #regions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  #regions button {
+    height: 138px;
+    min-height: 0;
+  }
+  #regions div {
+    inset: auto 11px 9px;
+  }
+  #regions b {
+    font-size: 24px;
+  }
+  #regions span {
+    font-size: 13.5px;
+  }
+  #choose h1 {
+    font-size: 33px;
+  }
+  #choose .top {
+    margin: 18px 0 14px;
+  }
+  #close {
+    font-stretch: 80%;
+    flex: none;
+    max-width: 42%;
+    text-align: end;
+  }
+  #states button {
+    font-stretch: 80%;
+    font-size: 16.5px;
+    gap: 8px;
+  }
+  #states .pic {
+    width: 52px;
+    height: 52px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+#source {
+  margin-top: 18px;
+}

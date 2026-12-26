@@ -1,0 +1,72 @@
+@font-face {
+  font-family: Head;
+  src: url(fonts/head-latin.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Anek;
+  src: url(fonts/anek-latin.woff2) format('woff2');
+  font-weight: 400 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  unicode-range:
+    U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2009, U+200B, U+2013-2014,
+    U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+header {
+  background: #fae9b2;
+  padding: 18px max(18px, calc(50vw - 482px));
+}
+header img {
+  display: block;
+  height: 54px;
+}
+body {
+  margin: 0;
+  background: #fdf6dd;
+  color: #47220f;
+  font:
+    450 18px/1.5 Anek,
+    system-ui,
+    sans-serif;
+}
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 18px 60px;
+}
+h1 {
+  font-family: Head, Anek, sans-serif;
+  font-weight: 400;
+  line-height: 1.05;
+  font-size: 46px;
+  margin: 12px 0;
+}
+h2 {
+  font-size: 21px;
+  margin: 34px 0 8px;
+}
+p,
+ul {
+  max-width: 68ch;
+}
+a {
+  color: #4a7020;
+}
+.wide {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 640px;
+  font-size: 15px;
+  margin-top: 16px;
+}
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 9px 14px 9px 0;
+  border-bottom: 1px solid #e9d8a8;
+}

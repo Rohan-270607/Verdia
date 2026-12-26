@@ -1,0 +1,55 @@
+crop,season,states,sow,harvest,source
+rice,kharif,,6-7,10-11,1 2
+rice,kharif,AP TS,6-7,11-12,2 3
+rice,kharif,WB AS BR JH ML NL TR,6-7,11-12,1 2
+rice,kharif,OD,6-7,12-1,1 2
+rice,kharif,KL,6-9,9-2,2 8
+rice,kharif,TN PY,6-9,9-2,2 8
+rice,kharif,JK HP UK SK AR,5-6,9-10,2 8
+rice,rabi,,11-12,3-4,3
+rice,summer,,1-2,5-6,1 2
+rice,summer,WB AS TR,12-1,4-5,2 8
+rice,summer,KL,12-1,3-4,2 8
+maize,kharif,,6-7,9-10,1 4
+maize,kharif,BR JH OD WB SK,5-6,9-10,1 4
+maize,rabi,,10-11,3-4,4 8
+maize,summer,,2-3,5-6,8
+wheat,rabi,,11-12,3-4,1 4
+wheat,kharif,LA,4-5,8-9,8
+barley,rabi,,10-11,3-4,1
+barley,kharif,LA,4-5,8-9,8
+mustard,rabi,,10-11,2-3,1 4
+mustard,kharif,LA,4-5,8-9,8
+chickpea,rabi,,10-11,2-3,1 4
+lentil,rabi,,10-11,2-3,5
+pigeonpeas,kharif,,6-7,12-3,1 4
+mungbean,kharif,,6-7,9-10,6 8
+mungbean,rabi,,11-12,2-3,1
+mungbean,rabi,TN PY,1-2,3-4,8
+mungbean,summer,,3-4,5-6,1
+blackgram,kharif,,6-7,9-10,5 6
+blackgram,rabi,,10-11,1-2,8
+blackgram,rabi,AP TS OD,11-12,2-3,8
+blackgram,rabi,TN PY,1-2,3-4,8
+blackgram,summer,,2-3,5-6,1
+mothbeans,kharif,,7-7,9-10,6 8
+kidneybeans,kharif,,5-7,9-10,5 9
+kidneybeans,rabi,,10-11,2-3,5 9
+cotton,kharif,,6-7,10-1,4 10
+cotton,kharif,PB HR RJ,4-5,9-11,4 8
+jute,kharif,,3-5,7-9,4 11
+watermelon,summer,,2-3,5-6,8
+watermelon,summer,TN KL KA AP TS PY,11-12,2-4,7
+muskmelon,summer,,2-3,5-6,8
+muskmelon,summer,TN KL KA AP TS PY,11-2,2-5,7
+coconut,trees,,6-7,1-12,7
+banana,trees,,6-7,1-12,7 8
+mango,trees,,7-8,3-7,4 7
+papaya,trees,,6-9,1-12,7
+grapes,trees,,1-2,2-5,4 7
+pomegranate,trees,,6-7,1-12,7
+orange,trees,,5-6,11-1,7 8
+apple,trees,,1-2,7-10,4 8
+tea,trees,,5-6,3-11,7 8
+tea,trees,TN KL KA,5-6,1-12,7
+coffee,trees,,6-9,10-2,7

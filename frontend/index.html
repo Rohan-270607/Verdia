@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Verdia</title>
+    <meta
+      name="claude:search"
+      content="Verdia helps Indian farmers plan a farm: the three best crops with risk and reasons, when to sow, soil advice, what to grow next, live weather and several saved farms, on a realistic 3D field you can look and walk around. Works in 16 languages and can read aloud."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Find the best crops for your farm, in your language." />
+    <link rel="icon" href="icon.svg" />
+    <meta name="theme-color" content="#fae9b2" />
+    <link rel="preload" href="fonts/head-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="modulepreload" href="field.js" />
+  </head>
+  <body data-view="home">
+    <header>
+      <button id="brand" data-view="home" aria-label="Verdia"><img src="logo.svg" alt="" width="186" height="54" /></button>
+      <nav id="menu">
+        <button data-view="home">
+          <svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z" /></svg><span data-t="home"></span>
+        </button>
+        <button data-view="farm">
+          <svg viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 15c0-3.5 2.6-5.5 7-5.5 0 3.5-2.6 5.5-7 5.5zM5 21h14" /></svg
+          ><span data-t="mfarm"></span>
+        </button>
+        <button data-view="best">
+          <svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z" /></svg
+          ><span data-t="mbest"></span>
+        </button>
+        <button data-view="plan">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10.5h16M8.5 3.5V8M15.5 3.5V8M9 15.5l2 2 4-4" /></svg><span data-t="mplan"></span>
+        </button>
+        <button data-view="field">
+          <svg viewBox="0 0 24 24">
+            <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+            <circle cx="12" cy="12" r="3" /></svg
+          ><span data-t="mfield"></span>
+        </button>
+      </nav>
+      <div id="tools">
+        <button id="say" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" /></svg><span></span>
+        </button>
+        <button id="lang">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3c3 3 3.6 6 3.6 9S15 18 12 21c-3-3-3.6-6-3.6-9S9 6 12 3z" /></svg
+          ><span></span>
+        </button>
+      </div>
+    </header>
+    <main class="stage">
+      <canvas id="view" tabindex="0" role="img"></canvas>
+      <canvas id="fly" aria-hidden="true"></canvas>
+      <div id="plots"></div>
+      <div id="veil"></div>
+      <p id="hint" data-t="hint"></p>
+      <button id="lift">
+        <svg viewBox="0 0 24 24"><path d="M12 21V8M6.500 13L12 7.500 17.500 13M4 3.500h16" /></svg><span></span>
+      </button>
+      <div id="walk" role="group">
+        <button data-go="1" data-turn="0">
+          <svg viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7" /></svg></button
+        ><button data-go="0" data-turn="-1">
+          <svg viewBox="0 0 24 24"><path d="M19 19v-5a5 5 0 0 0-5-5H4M9 4L4 9l5 5" /></svg></button
+        ><button data-go="-1" data-turn="0">
+          <svg viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7" /></svg></button
+        ><button data-go="0" data-turn="1">
+          <svg viewBox="0 0 24 24"><path d="M5 19v-5a5 5 0 0 1 5-5h10M15 4l5 5-5 5" /></svg>
+        </button>
+      </div>
+      <div id="msg"><img src="art/cotton.webp" alt="" /><span data-t="load"></span></div>
+    </main>
+    <aside>
+      <div class="page" data-page="home">
+        <div id="top">
+          <h1 id="homename" tabindex="-1"></h1>
+          <div id="today" aria-live="polite"></div>
+        </div>
+        <img id="scene" src="art/farmer.webp" alt="" width="1300" height="1076" fetchpriority="high" />
+        <img id="mango" class="sprig" src="art/mango.webp" alt="" />
+        <img id="cotton" class="sprig" src="art/cotton.webp" alt="" />
+        <div id="cards"></div>
+      </div>
+      <div class="page" data-page="farm">
+        <button class="pickrow" id="mine">
+          <span class="pic"></span><span><b></b><small></small></span><span class="more" data-t="farms"></span>
+        </button>
+        <button class="link" id="where" data-t="which"></button>
+        <section>
+          <h2 data-t="soilq"></h2>
+          <div id="soil"></div>
+          <button class="link" id="report" aria-expanded="false" aria-controls="tests" data-t="report"></button>
+          <div class="wheels two" id="tests" hidden></div>
+        </section>
+        <section>
+          <h2 data-t="weather"></h2>
+          <div class="wheels" id="weather"></div>
+          <button class="out" id="live" data-t="live"></button>
+          <div id="sky" aria-live="polite"></div>
+        </section>
+      </div>
+      <div class="page" data-page="best">
+        <h2 id="besttitle" tabindex="-1"></h2>
+        <div id="list" aria-live="polite"></div>
+        <button class="out" id="retry" data-t="retry" hidden></button>
+        <p class="note" id="source" data-t="source"></p>
+      </div>
+      <div class="page" data-page="plan">
+        <button class="pickrow" id="crop"><span class="pic"></span><b></b><span class="more" data-t="change"></span></button>
+        <div id="plan" aria-live="polite"></div>
+        <button class="out" id="seefield" data-t="seefield"></button>
+      </div>
+      <div class="page" data-page="field">
+        <section>
+          <h2 data-t="growth"></h2>
+          <div id="growth"></div>
+        </section>
+        <section>
+          <h2 data-t="common"></h2>
+          <div class="crops" id="crops"></div>
+          <button class="link" id="more"></button>
+        </section>
+        <p class="note" id="field-note" data-t="note"></p>
+        <p class="note"><a href="credits.html" data-t="photosby"></a></p>
+      </div>
+      <button class="go" id="go" data-t="go"></button>
+      <button class="go" id="whatif" hidden></button>
+    </aside>
+    <div id="choose" role="dialog" aria-modal="true" aria-labelledby="ct" hidden>
+      <div class="top">
+        <h1 id="ct" tabindex="-1"></h1>
+        <button class="link" id="close" data-t="close"></button>
+      </div>
+      <div id="langs"></div>
+      <div id="farms"></div>
+      <div id="regions"></div>
+      <div id="states"></div>
+      <div id="allcrops" class="crops"></div>
+    </div>
+    <p id="tell" role="status" hidden></p>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
