@@ -110,7 +110,7 @@ def test_laptop_journey(server, browser):
     page = visit(browser, 1280, 760)
     shot(page, "01-language")
     settle(page, "en", "east", "WB")
-    assert page.inner_text("#homename") == "West Bengal" and page.locator("#cards button").count() == 4
+    assert page.inner_text("#homename").endswith("behind the plough") and page.inner_text("#verseby") == "Tirukkural, 1031" and page.locator("#cards button").count() == 4
     shot(page, "02-home")
     page.click("#cards [data-view=farm]")
     assert page.inner_text("#mine b") == "West Bengal"
@@ -176,7 +176,7 @@ def test_laptop_journey(server, browser):
     # reload keeps the farm; language can change at any time
     page.reload()
     until(page, "()=>!!window.__f")
-    assert page.is_hidden("#choose") and page.inner_text("#homename") == "West Bengal"
+    assert page.is_hidden("#choose") and page.inner_text("#homename")
     page.click("#lang")
     page.click("[data-l=ur]")
     assert page.get_attribute("html", "dir") == "rtl" and fits(page)
@@ -246,7 +246,7 @@ def test_phone_in_every_language(server, browser):
                 plan(page)
             assert fits(page) and page.evaluate(CUT) == [], (lang, name, page.evaluate(CUT))
             if name == "home":  # the headline stays clear of the logo
-                assert page.evaluate("()=>document.querySelector('#homename').getBoundingClientRect().top>=document.querySelector('header').getBoundingClientRect().bottom"), lang
+                assert page.evaluate("()=>document.querySelector('#homename').getBoundingClientRect().top>=document.querySelector('#brand').getBoundingClientRect().bottom"), lang
         assert page.evaluate("()=>document.querySelector('#menu').offsetHeight") <= 84, lang
     assert page.problems == []
 
@@ -272,7 +272,7 @@ def test_carries_on_when_the_server_stops(server, browser):
     page.click("#allcrops [data-crop=maize]")
     assert "Working offline" in plan(page) and "When to sow" in plan(page) and plan(page) != before
     menu(page, "farm")
-    change_state(page, "northeast", "AS")  # the home screen has already fetched the weather of the first state
+    change_state(page, "northeast", "AS")  # My farm may already have fetched the weather of the first state
     page.click("#live")
     page.wait_for_selector("#sky .note")
     assert "not available right now" in page.inner_text("#sky")
@@ -284,6 +284,8 @@ def test_live_weather(server, browser):
     settle(page, "en", "north", "PB")
     menu(page, "farm")
     rain = page.get_attribute("#w-rain", "aria-valuenow")
+    page.wait_for_selector(".days")  # the week's rain comes by itself
+    assert page.get_attribute("#w-temp", "aria-valuenow") != "16.5"  # but it changes nothing until asked
     page.click("#live")
     page.wait_for_selector(".days")
     assert page.get_attribute("#w-temp", "aria-valuenow") == "16.5" and page.get_attribute("#w-humidity", "aria-valuenow") == "64"
@@ -451,7 +453,7 @@ def test_home_screen_without_a_server(server, browser):
     page.reload()
     until(page, "()=>!!window.__f", 20)
     page.wait_for_timeout(500)
-    assert page.locator("#cards button").count() == 4 and page.inner_text("#homename") == "Punjab"
+    assert page.locator("#cards button").count() == 4 and page.is_visible("#brand")
     menu(page, "farm")
     assert page.is_visible("#soil")
 
@@ -487,8 +489,60 @@ def test_the_logo_leads_home_and_the_field_appears(server, browser):
     assert page.is_visible("#cards") and page.problems == []
 
 
+def test_pointing_at_a_button_moves_the_painting(server, browser):
+    page = visit(browser, 1280, 760, SAVED % ("TN", "rice", "en"))
+    at = "()=>getComputedStyle(document.querySelector('#scene img')).transform"
+    seen = {page.evaluate(at)}
+    assert seen == {"none"}
+    for name in ("farm", "best", "plan", "field"):
+        page.hover(f"#cards [data-view={name}]")
+        page.wait_for_timeout(1500)
+        seen.add(page.evaluate(at))
+        # the painting always fills its frame, and never spills over it
+        assert page.evaluate("()=>{const f=document.querySelector('#scene').getBoundingClientRect(),p=document.querySelector('#scene img').getBoundingClientRect();return p.left<=f.left+1&&p.right>=f.right-1&&p.top<=f.top+1&&p.bottom>=f.bottom-1}"), name
+    assert len(seen) == 5
+    page.emulate_media(reduced_motion="reduce")
+    page.wait_for_timeout(1500)
+    assert page.evaluate(at) == "none"
+
+
+def test_nothing_covers_the_words_on_the_home_screen(server, browser):
+    """The logo, the language button, the headline, the four buttons and the painting stay clear of each other, on any screen."""
+    hits = """()=>{const R=s=>{const e=document.querySelector(s);if(!e||!e.offsetParent&&getComputedStyle(e).position!='fixed')return null;
+      const g=document.createRange();g.selectNodeContents(e);const r=(e.tagName=='IMG'||s=='#tools'||s=='#scene')?e.getBoundingClientRect():g.getBoundingClientRect();return r.width?r:null};
+      const cut=(a,b,t=0)=>a&&b&&a.left<b.right-b.width*t&&b.left+b.width*t<a.right&&a.top<b.bottom&&b.top<a.bottom, out=[];
+      const words={line:R('#homename'),by:R('#verseby')};
+      for(const b of document.querySelectorAll('#cards button')){const B=b.getBoundingClientRect(),w=b.querySelector('b'),g=document.createRange();g.selectNodeContents(w);const r=g.getBoundingClientRect();
+        if(r.left<B.left||r.right>B.right||r.top<B.top||r.bottom>B.bottom) out.push('words outside '+b.dataset.view);
+        for(const p of ['#scene','#homename','#verseby']) if(cut(B,R(p))) out.push(b.dataset.view+' '+p);
+        if(B.left<0||B.right>innerWidth||innerWidth>860&&B.bottom>innerHeight) out.push(b.dataset.view+' off')}
+      for(const [n,w] of Object.entries(words)){if(!w){out.push('no '+n);continue}
+        for(const p of ['#scene','#brand img']) if(cut(w,R(p))) out.push(n+' '+p);
+        if(w.left<0||w.right>innerWidth) out.push(n+' off')}
+      const T=R('#tools'),L=R('#brand img'); if(T.left<0||T.right>innerWidth) out.push('tools off'); if(L.left<0||L.right>innerWidth) out.push('logo off');
+      if(cut(T,L)&&!(L.top+L.height*.45>T.bottom-12&&T.left>L.left+L.width*.4)) out.push('tools logo');
+      for(const [n,b] of [['tools',T],['logo',L]]) if(cut(b,R('#scene'))) out.push(n+' #scene');
+      const rtl=document.dir=='rtl',l=words.line; if(l&&Math.abs(rtl?l.right-L.right:l.left-L.left)>16) out.push('headline not under the logo');
+      return out}"""
+    page = visit(browser, 1280, 760, SAVED % ("TN", "rice", "en"))
+    page.wait_for_function("document.querySelector('#homename').textContent")
+    bad = {}
+    for lang in page.evaluate("import('/text.js').then(m=>m.LANGS.map(l=>l[0]))"):
+        page.set_viewport_size({"width": 1280, "height": 760})
+        page.click("#lang")
+        page.click(f"[data-l={lang}]")
+        page.wait_for_function("document.querySelector('#homename').textContent")
+        for w, h in ((1920, 960), (1536, 730), (1366, 650), (1280, 600), (1024, 700), (900, 620), (414, 860), (360, 700), (320, 600)):
+            page.set_viewport_size({"width": w, "height": h})
+            page.wait_for_timeout(40)
+            found = page.evaluate(hits)
+            if found:
+                bad[lang, w, h] = found
+    assert not bad, '\n'.join(f'{k} {v}' for k, v in bad.items())
+
+
 def test_each_language_loads_only_its_own_font(server, browser):
-    files = {"en": [], "hi": ["anek-devanagari", "head-devanagari"], "bn": ["anek-bangla", "head-bangla"], "ta": ["anek-tamil", "head-tamil"], "or": ["anek-odia"], "ur": ["naskh"]}
+    files = {"en": [], "hi": ["anek-devanagari", "head-devanagari"], "bn": ["anek-bangla", "head-bangla"], "ta": ["anek-tamil", "head-tamil"], "or": ["anek-odia", "head-odia"], "ur": ["naskh"]}
     for lang, own in files.items():
         page = visit(browser, 1100, 700, "window.seen=1;" + SAVED % ("PB", "wheat", lang))
         for name in ("farm", "plan", "field"):

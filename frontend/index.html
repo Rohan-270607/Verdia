@@ -10,14 +10,14 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="description" content="Find the best crops for your farm, in your language." />
     <link rel="icon" href="icon.svg" />
-    <meta name="theme-color" content="#fae9b2" />
+    <meta name="theme-color" content="#f1eee4" />
     <link rel="preload" href="fonts/head-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
     <link rel="modulepreload" href="field.js" />
   </head>
   <body data-view="home">
     <header>
-      <button id="brand" data-view="home" aria-label="Verdia"><img src="logo.svg" alt="" width="186" height="54" /></button>
+      <button id="brand" data-view="home" aria-label="Verdia"><img src="logo.svg" alt="" width="144" height="50" /></button>
       <nav id="menu">
         <button data-view="home">
           <svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z" /></svg><span data-t="home"></span>
@@ -72,17 +72,15 @@
           <svg viewBox="0 0 24 24"><path d="M5 19v-5a5 5 0 0 1 5-5h10M15 4l5 5-5 5" /></svg>
         </button>
       </div>
-      <div id="msg"><img src="art/cotton.webp" alt="" /><span data-t="load"></span></div>
+      <div id="msg"><img src="art/loading.webp" alt="" /><span data-t="load"></span></div>
     </main>
     <aside>
       <div class="page" data-page="home">
         <div id="top">
-          <h1 id="homename" tabindex="-1"></h1>
-          <div id="today" aria-live="polite"></div>
+          <h1 id="homename" class="line" tabindex="-1"></h1>
+          <p id="verseby"></p>
         </div>
-        <img id="scene" src="art/farmer.webp" alt="" width="1300" height="1076" fetchpriority="high" />
-        <img id="mango" class="sprig" src="art/mango.webp" alt="" />
-        <img id="cotton" class="sprig" src="art/cotton.webp" alt="" />
+        <div id="scene"><img src="art/gleaners.webp" alt="" fetchpriority="high" /></div>
         <div id="cards"></div>
       </div>
       <div class="page" data-page="farm">

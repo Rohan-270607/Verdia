@@ -65,21 +65,3 @@ export function plan(model, states, calendar, { crop, state, ...soil }) {
     }),
   };
 }
-
-// What farmers in the state sow this month, biggest crops first. If nothing, the next month that has something.
-export function sowingIn(states, calendar, state, month) {
-  const place = NEARBY[state] || state,
-    area = Object.entries(states[place].area),
-    least = area.reduce((t, x) => t + x[1], 0) * 0.01;
-  for (let wait = 0; wait < 12; wait++) {
-    const m = ((month - 1 + wait) % 12) + 1,
-      found = [];
-    for (const [c, a] of area)
-      for (const [s, share] of Object.entries(calendar.seasons[place]?.[c] || {})) {
-        const w = calendar.months[c][s];
-        if (a * share >= least && (w[place] || w['']).sow.includes(m)) found.push([a * share, c]);
-      }
-    if (found.length) return { now: !wait, month: m, crops: [...new Set(found.sort((a, b) => b[0] - a[0]).map(f => f[1]))].slice(0, 3) };
-  }
-  return null;
-}

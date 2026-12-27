@@ -34,6 +34,8 @@ def test_sixteen_complete_languages(text):
     assert len(text["langs"]) == 16 and text["wrong"] == []
     assert all(shape(t) == shape(text["T"]["en"]) for t in text["T"].values())
     assert all(sorted(p) == sorted(State.__args__) for p in text["places"].values())
+    assert text["T"]["ta"]["verse"] == "சுழன்றும்ஏர்ப் பின்னது உலகம்"  # Tirukkural 1031 as written
+    assert all(t["verse"] and t["verseby"].endswith("1031") for t in text["T"].values())
 
 
 def test_every_crop_has_name_photo_and_field(text):
@@ -76,10 +78,10 @@ def test_every_word_the_app_asks_for_exists(text):
     assert set(re.findall(r'data-t="(\w+)"', page)) <= set(text["T"]["en"])
 
 
-def test_every_painting_is_credited():
-    page = (FRONT / "credits.html").read_text(encoding="utf-8")
-    for work in ("fsryvck5", "fv86tpew", "pqrv2yhy", "w84d5w88", "aqdcr9mg", "uhpbxjz9", "yaf2363w", "zxmzf6d5", "ngc284xh", "nyv28thf"):
-        assert f"wellcomecollection.org/works/{work}" in page
+def test_every_picture_is_used_and_credited():
+    assert all(w in (FRONT / "credits.html").read_text(encoding="utf-8") for w in ("Gleaners", "Wellcome Collection", "Tiro", "Gloock"))
     used = (FRONT / "index.html").read_text(encoding="utf-8") + (FRONT / "app.js").read_text(encoding="utf-8") + (FRONT / "style.css").read_text(encoding="utf-8")
     for picture in (FRONT / "art").iterdir():  # nothing is shipped that no screen shows
         assert "art/" + picture.name in used or picture.stem.startswith("b-") and "art/b-${v}.webp" in used, picture.name
+        if picture.suffix == ".svg":
+            assert set(re.findall(r"<(\w+)", picture.read_text(encoding="utf-8"))) <= {"svg", "path", "circle", "rect"}, picture.name  # shapes only

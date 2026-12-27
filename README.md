@@ -15,11 +15,9 @@ Helps Indian farmers plan a farm, in 16 languages, around a 3D field they can wa
 
 ## The look
 
-Turmeric-washed paper, brown brush lettering and real paintings from the 1800s. The home screen shows one scene, a farmer with two bullocks painted by an Indian artist, with a cotton and a mango branch from old botanical plates. The yellow paper carries soft prints of leaves, fruits and vegetables made from the same plates. The four menus are round details from the same kind of paintings, so they can be recognised without reading. Green marks what to press. In the field, the crop board shows the crop's name in the farmer's language.
+One painting sets everything: The Gleaners by Jean-François Millet (1857). The paper colour comes from its sky, the ink from its shadows and the green from its field. Under the name is a line from the Tirukkural's chapter on farming (verse 1031): in Tamil as written, in the other languages in our own translation. Beside the painting are four large green buttons. Point at one and the painting moves in to the part that goes with it: the haystacks for My farm, the wheat in her hand for Best crops, hands in the soil for Crop plan, the open field and village for Field view. It stays still for people who ask their device for less motion. Green marks what to press. In the field, the crop board shows the crop's name in the farmer's language. The plain paper carries soft prints of leaves, fruits and vegetables from old botanical plates, and they fade out behind the words. The painting and the plates are public domain.
 
-The paintings are public domain, from the Wellcome Collection. `CREDITS.md` and the app list each one and what we changed.
-
-Headings use brush-style lettering for each script (Yatra One, Atma, Arima, Akaya, Farsan, Langar). Everything else is set in [Anek](https://github.com/EkType/Anek), one family drawn for the Indian scripts, with Noto Naskh Arabic for Urdu. Each language loads only its own files. All fonts are under the SIL Open Font License (`frontend/fonts/OFL.txt`).
+The name and the English headings are set in [Gloock](https://github.com/duartp/gloock), with sharp serifs and strong thick and thin strokes. Headings in Indian scripts are set in [Tiro](https://github.com/TiroTypeworks/Indigo), with Noto Serif for Malayalam, Gujarati and Odia. Everything else is set in [Anek](https://github.com/EkType/Anek), one family drawn for the Indian scripts, with Noto Naskh Arabic for Urdu. Each language loads only its own files. All fonts are under the SIL Open Font License (`frontend/fonts/OFL.txt`).
 
 ## Run it
 

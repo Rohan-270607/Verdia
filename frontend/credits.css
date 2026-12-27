@@ -14,7 +14,8 @@
     U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
 }
 header {
-  background: #fae9b2;
+  background: #f1eee4;
+  border-bottom: 1px solid #d8d2c2;
   padding: 18px max(18px, calc(50vw - 482px));
 }
 header img {
@@ -23,8 +24,8 @@ header img {
 }
 body {
   margin: 0;
-  background: #fdf6dd;
-  color: #47220f;
+  background: #f1eee4;
+  color: #2c2822;
   font:
     450 18px/1.5 Anek,
     system-ui,
@@ -51,7 +52,7 @@ ul {
   max-width: 68ch;
 }
 a {
-  color: #4a7020;
+  color: #4f6130;
 }
 .wide {
   overflow-x: auto;
@@ -68,5 +69,5 @@ td {
   text-align: left;
   vertical-align: top;
   padding: 9px 14px 9px 0;
-  border-bottom: 1px solid #e9d8a8;
+  border-bottom: 1px solid #d8d2c2;
 }

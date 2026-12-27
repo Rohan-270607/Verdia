@@ -1,6 +1,6 @@
 // Verdia app. Four menus and a home screen around one 3D field. Words are in text.js, answers come from api.js.
 import { LANGS, RTL, T, PLACE_NAMES } from './text.js';
-import { ask, askPlan, liveWeather, sowNow, states as statesData, prepare } from './api.js';
+import { ask, askPlan, liveWeather, states as statesData, prepare } from './api.js';
 import { speak, stop } from './speak.js';
 
 const SOIL = [
@@ -98,8 +98,8 @@ const DIALS = [
   ['growth', 0, 100, 1, '', ['#7a5a3a', '#a5d163', '#4f9a3a', '#2f7a32', '#b9b43c', '#e6ae2f'], 'stages', 30, 62, 88],
   ['nitrogen', 0, 140, 1, '', ['#e6d250', '#bccb45', '#80b13d', '#3f8c35', '#1c552a'], 'level', 40, 90],
   ['phosphorus', 0, 145, 1, '', ['#ead9c0', '#e3ac78', '#d07d45', '#a24d2c', '#6d2c20'], 'level', 30, 70],
-  ['potassium', 0, 205, 1, '', ['#ecdcea', '#cfa8cb', '#a875ab', '#7a4a86', '#4c2b5c'], 'level', 35, 90],
-  ['ph', 3.5, 9.5, 0.1, '', ['#d6452f', '#ef9a34', '#ead74c', '#5faf4c', '#2f86a8', '#4a3f9a'], 'acid', 6.5, 7.5],
+  ['potassium', 0, 205, 1, '', ['#f6ebc8', '#ebcf74', '#d6a92c', '#9c7415', '#5e440c'], 'level', 35, 90],
+  ['ph', 3.5, 9.5, 0.1, '', ['#d6452f', '#ef9a34', '#ead74c', '#5faf4c', '#2f86a8', '#1f4f86'], 'acid', 6.5, 7.5],
 ];
 const VIEWS = ['home', 'farm', 'best', 'plan', 'field'],
   MAX_FARMS = 10;
@@ -182,12 +182,12 @@ async function paintSign() {
   if (painted != lang + name) return; // a newer name is on its way
   c.width = 1024;
   c.height = 716;
-  g.fillStyle = '#f3dfa0';
+  g.fillStyle = '#ece6d3';
   g.fillRect(0, 0, 1024, 716);
-  g.drawImage(logo, 142, 48, 740, (740 * logo.height) / logo.width);
-  g.fillStyle = '#557a28';
+  g.drawImage(logo, 162, 64, 700, (700 * logo.height) / logo.width);
+  g.fillStyle = '#4f6130';
   g.fillRect(0, 370, 1024, 346);
-  g.fillStyle = '#fdf3cf';
+  g.fillStyle = '#f7f4ea';
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   let size = 250;
@@ -505,15 +505,15 @@ function year(s) {
     const sow = s.sow.includes(m),
       [tx, ty] = pt(107, ((m - 0.5) * Math.PI) / 6);
     svg +=
-      slice(m, 128, 87, sow ? '#4a7020' : '#efe2ba') +
+      slice(m, 128, 87, sow ? '#4f6130' : '#efe2ba') +
       slice(m, 83, 71, s.harvest.includes(m) ? '#d9921a' : '#f7eecb') +
       `<text x="${tx}" y="${ty}" fill="${sow ? '#fffdf2' : '#5b3b22'}"${m == now ? ' font-weight="700"' : ''}>${x.mon[m - 1]}</text>`;
   }
   const a = ((now - 0.5) * Math.PI) / 6; // small pointer at this month
-  svg += `<path d="M${pt(69, a)}L${pt(58, a - 0.1)}L${pt(58, a + 0.1)}z" fill="#47220f"/>`;
+  svg += `<path d="M${pt(69, a)}L${pt(58, a - 0.1)}L${pt(58, a + 0.1)}z" fill="#2c2822"/>`;
   const open = s.sow.includes(now);
   return `<div class="year"><svg viewBox="0 0 260 260" aria-hidden="true">${svg}</svg><div><span>${open ? '' : x.nextsow}</span><b>${open ? x.sownow : x.month[s.sow[0] - 1]}</b></div></div>
-<p class="when"><i style="background:#4a7020"></i>${x.sow}: <b>${spell(s.sow)}</b></p><p class="when"><i style="background:#d9921a"></i>${x.harvest}: <b>${spell(s.harvest)}</b></p>`;
+<p class="when"><i style="background:#4f6130"></i>${x.sow}: <b>${spell(s.sow)}</b></p><p class="when"><i style="background:#d9921a"></i>${x.harvest}: <b>${spell(s.harvest)}</b></p>`;
 }
 const TIP = { nitrogen: 'n', phosphorus: 'p', potassium: 'k', ph: 'ph' },
   MARK = { low: 'M12 5v14M5 12h14', ok: 'M5 12.500l4.500 4.500L19 7.500', high: 'M5 12h14' };
@@ -555,35 +555,30 @@ function drawPlan() {
     }${d.records_from == F.state ? '' : `<p class="note">${x.recordsfrom}: ${find(d.records_from)[lang]}.</p>`}</section>`;
 }
 
-// ---- home: the living field, what to sow now, and the four menus ----
-const today = {}; // by state: what is sown this month
+// ---- home: a verse, the painting and the four menus ----
 const asked = {}; // when each thing was last asked for, so that a failure is not asked again at once
 const again = k => !(asked[k] > Date.now() - 60000) && !!(asked[k] = Date.now());
-async function news(state) {
-  if (today[state] === undefined && again('today' + state)) {
-    today[state] = null;
-    today[state] = await sowNow(state, thisMonth()).catch(() => undefined);
-    if (view == 'home') home();
-  }
-  if (!skies[state] && again('sky' + state)) {
-    skies[state] = 'wait';
-    skies[state] = await liveWeather(state).catch(() => undefined); // quietly: home works without it
-    if (view == 'home') home();
-  }
+// My farm also shows the coming week's rain. Asked for once the farmer stays on a state, not for each one passed on the way
+let staying;
+function weekAhead() {
+  const state = F.state;
+  clearTimeout(staying);
+  if (view == 'farm' && !skies[state])
+    staying = setTimeout(async () => {
+      if (!again('sky' + state)) return;
+      const s = await liveWeather(state).catch(() => null); // quietly: the button is still there to ask again
+      if (!s || skies[state]?.days) return;
+      skies[state] = s;
+      sky();
+    }, 1200);
 }
 function home() {
-  const x = t(),
-    d = today[F.state],
-    s = skies[F.state],
-    say = d && (d.now ? x.sownow + ': ' : `${x.nextsow}: ${x.month[d.month - 1]}, `);
-  $('homename').textContent = nameOf(F);
-  $('today').innerHTML = !d
-    ? ''
-    : `<p class="line">${say}${d.crops.map(c => x[c]).join(lang == 'ur' ? '، ' : ', ')}</p>${s?.days ? `<p class="rain">${x.week}: ${Math.round(s.days.reduce((n, o) => n + o.rain, 0))} mm <small>(Open-Meteo.com)</small></p>` : ''}`;
+  const x = t();
+  $('homename').textContent = x.verse;
+  $('verseby').textContent = x.verseby;
   $('cards').innerHTML = VIEWS.slice(1)
-    .map(v => `<button data-view="${v}"><img src="art/b-${v}.webp" alt="" width="112" height="112" /><b class="brush">${x['m' + v]}</b></button>`)
+    .map(v => `<button data-view="${v}"><b class="brush">${x['m' + v]}</b></button>`)
     .join('');
-  news(F.state);
 }
 // ---- full-screen choices: language, farms, region, state, crop ----
 let step = 'lang',
@@ -702,6 +697,7 @@ function show(now = true) {
   $('tests').hidden = !F.report;
   $('report').setAttribute('aria-expanded', F.report);
   sky();
+  weekAhead();
   if (view == 'home') home();
   if (view == 'best') look();
   if (view == 'plan') getPlan();
@@ -777,7 +773,7 @@ function lines() {
     words = e => (e.innerText || '').trim().replace(/([:.।۔?…])?\s*\n\s*/g, (_, end) => (end ? end + ' ' : ', ')),
     pick = s => [...all(s)].filter(e => e.offsetParent).map(words);
   if (!$('choose').hidden) return [words($('ct')), ...pick('#regions b, #states button, #langs b, #farms b, #allcrops button')];
-  if (view == 'home') return [nameOf(F), ...pick('#today .line, #today .crops button, #today .rain'), ...pick('#cards button')];
+  if (view == 'home') return [...pick('#top .line'), ...pick('#cards button')];
   if (view == 'farm')
     return [
       nameOf(F),
@@ -914,7 +910,6 @@ $('crops').onclick = e => {
 // a crop card anywhere else opens that crop's plan
 $('list').onclick =
   $('plan').onclick =
-  $('today').onclick =
     e => {
       const d = tap(e)?.dataset;
       if (d?.crop) {

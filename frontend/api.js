@@ -1,6 +1,6 @@
 // Ask the server. If it can't be reached, work out the answer here with the same model.
 import { recommend } from './model.js';
-import { plan, sowing, sowingIn } from './plan.js';
+import { plan, sowing } from './plan.js';
 
 const load = path =>
   fetch(path).then(r => {
@@ -43,8 +43,6 @@ export const ask = farm =>
     return { ...r, recommendations: r.recommendations.map(o => ({ ...o, sow: sowing(c, o.crop_id, farm.state) })) };
   });
 export const askPlan = q => answer('api/plan', q, async () => plan(await file('model'), await states, await file('calendar'), q));
-
-export const sowNow = async (state, month) => sowingIn(await states, await file('calendar'), state, month);
 
 // only our own server talks to the weather service
 export async function liveWeather(state) {

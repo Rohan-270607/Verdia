@@ -30,7 +30,9 @@ FRONTEND = Path(__file__).resolve().parent.parent / "frontend"
 MAX_BODY = 2048  # bytes; a real request is about 150
 RATE, WINDOW = int(os.getenv("VERDIA_RATE", "90")), 60.0  # recommendations per address per minute
 MAX_CLIENTS = 5000
-HOSTS = [h.strip() for h in os.getenv("VERDIA_HOSTS", "localhost,127.0.0.1,[::1]").split(",") if h.strip()]
+ON_VERCEL = os.getenv("VERCEL") == "1"  # set by Vercel itself
+OWN = "*.vercel.app," + os.getenv("VERCEL_PROJECT_PRODUCTION_URL", "") if ON_VERCEL else "localhost,127.0.0.1,[::1]"
+HOSTS = [h.strip() for h in os.getenv("VERDIA_HOSTS", OWN).split(",") if h.strip()]
 log = logging.getLogger("verdia")
 
 model, states = load()
@@ -175,9 +177,16 @@ def about():
     return {"accuracy": model.metrics, "ranges": model.ranges}
 
 
+def visitor(request: Request):
+    """The visitor's address. Vercel sits in between and writes it in this header itself, replacing anything the visitor sent.
+    Everywhere else the header could be made up, so it is ignored."""
+    real = request.headers.get("x-vercel-forwarded-for") if ON_VERCEL else None
+    return real or (request.client.host if request.client else "unknown")
+
+
 def not_too_often(request: Request):
     """Runs before the input is checked, so floods of bad requests are limited too."""
-    wait = limiter.wait(request.client.host if request.client else "unknown")
+    wait = limiter.wait(visitor(request))
     if wait:
         raise HTTPException(429, headers={"retry-after": str(wait)})
 

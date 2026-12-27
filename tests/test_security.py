@@ -1,4 +1,9 @@
+import json
+import os
 import re
+import subprocess
+import sys
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -63,6 +68,36 @@ def test_rate_limit_cannot_be_dodged_with_forwarded_headers(client, monkeypatch)
     monkeypatch.setattr(server.limiter, "limit", 2)
     codes = [client.post("/api/recommend", json=FARM, headers={"x-forwarded-for": f"10.0.0.{i}"}).status_code for i in range(4)]
     assert codes == [200, 200, 429, 429]
+
+
+def test_on_vercel_each_visitor_has_their_own_limit(client, monkeypatch):
+    """Vercel writes the visitor's address itself, so it is trusted there and nowhere else."""
+    monkeypatch.setattr(server.limiter, "limit", 2)
+    ask = lambda ip: client.post("/api/recommend", json=FARM, headers={"x-vercel-forwarded-for": ip}).status_code  # noqa: E731
+    assert [ask(f"10.0.0.{i}") for i in range(4)] == [200, 200, 429, 429]
+    server.limiter.hits.clear()
+    monkeypatch.setattr(server, "ON_VERCEL", True)
+    assert [ask("10.0.0.1") for _ in range(3)] == [200, 200, 429] and ask("10.0.0.2") == 200
+
+
+def test_hosting_file_repeats_the_same_security_headers():
+    """On Vercel the pictures and scripts skip this server, so vercel.json has to carry the headers."""
+    rules = json.loads((FRONT.parent / "vercel.json").read_text(encoding="utf-8"))["headers"]
+    assert rules[0]["source"] == "/(.*)"
+    assert {h["key"].lower(): h["value"] for h in rules[0]["headers"]} == {k.decode(): v.decode() for k, v in server.HEADERS}
+
+
+def test_hosting_installs_the_same_fastapi():
+    wanted = tomllib.loads((FRONT.parent / "pyproject.toml").read_text(encoding="utf-8"))["project"]["dependencies"]
+    assert wanted == [x for x in (FRONT.parent / "requirements.txt").read_text(encoding="utf-8").split() if x.startswith("fastapi")]
+
+
+@pytest.mark.parametrize("on, good, bad", [("1", "verdia.vercel.app", "localhost"), ("", "localhost", "verdia.vercel.app")])
+def test_host_names_follow_where_it_runs(on, good, bad):
+    code = ("from fastapi.testclient import TestClient; from backend.app import app; c = TestClient(app); "
+            f"print(*[c.get('/api/health', headers={{'host': h}}).status_code for h in ('{good}', '{bad}', 'evil.example', 'vercel.app.evil.example')])")
+    env = {**{k: v for k, v in os.environ.items() if not k.startswith(("VERDIA_", "VERCEL"))}, "VERCEL": on}
+    assert subprocess.run([sys.executable, "-c", code], cwd=FRONT.parent, env=env, capture_output=True, text=True, check=True).stdout.split() == ["200", "400", "400", "400"]
 
 
 def test_limiter_window_and_memory():

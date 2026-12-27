@@ -1,0 +1,12 @@
+# Only for hosting on Vercel. On your own computer, use start.bat or start.sh.
+[project]
+name = "verdia"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = ["fastapi==0.168.5"]  # Vercel ignores requirements.txt when this file exists
+
+[tool.vercel]
+entrypoint = "backend.app:app"
+
+[tool.vercel.fastapi.static]
+cdn = true  # pictures, fonts and scripts come from the nearest Vercel server; vercel.json gives them the same security headers

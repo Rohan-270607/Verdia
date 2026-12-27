@@ -45,24 +45,26 @@ Where no free photo of the right plant was good enough, a close look-alike is us
 - Coconut fronds: put together from rice leaf scans
 - A few of the tea, mango, pomegranate and orange leaves: cherry, olive and pepper
 
-## Paintings
+## Painting
 
-All from the [Wellcome Collection](https://wellcomecollection.org), marked public domain.
+Home screen: [The Gleaners](https://commons.wikimedia.org/wiki/File:Jean-François_Millet_-_Gleaners_-_Google_Art_Project_2.jpg) by Jean-François Millet, 1857, in the Musée d'Orsay, Paris. Public domain. We trimmed the edges and gave it the lighter colours of an old print of the same painting.
 
-| Used for | By | Work | What we changed |
-| --- | --- | --- | --- |
-| Home screen, farmer and bullocks | an Indian artist, 1800s | [A man raises a stick as the oxen plough the land](https://wellcomecollection.org/works/fsryvck5) | Cut out, ground made greener, an ear of wheat in place of the stick, small repairs |
-| Round pictures: bullock, plough, field | an Indian artist, 1800s | [A man ploughing land with oxen](https://wellcomecollection.org/works/fv86tpew) | Details, lightened |
-| Mango branch, and the round mango picture | P. Depannemaeker after Berthe Hoola van Nooten, about 1885 | [Mango (Mangifera indica L.): fruiting branch](https://wellcomecollection.org/works/pqrv2yhy) | Cut out, mirrored |
-| Cotton branch | after M. Burnett, about 1853 | [Cotton tree (Gossypium herbaceum): flower, fruits and seed](https://wellcomecollection.org/works/w84d5w88) | Cut out |
-| Print of aubergine | after H. Briscoe, about 1870 | [Aubergine or egg plant (Solanum melongena)](https://wellcomecollection.org/works/aqdcr9mg) | Cut out, turned into a soft one-colour print for the yellow paper |
-| Print of chilli | unknown artist, watercolour | [Capsicum annuum: fruiting stem](https://wellcomecollection.org/works/uhpbxjz9) | Cut out, turned into a soft one-colour print for the yellow paper |
-| Prints of radish | M. Bouchard, 1770s | [Radish (Raphanus sativus L.)](https://wellcomecollection.org/works/yaf2363w) | Cut out, turned into a soft one-colour print for the yellow paper |
-| Print of cucumber | unknown artist, 1772 | [Cucumber (Cucumis sativus L.)](https://wellcomecollection.org/works/zxmzf6d5) | Cut out, turned into a soft one-colour print for the yellow paper |
-| Prints of bitter gourd | unknown artist, 1772 | [Balsam apple (Momordica balsamina L.)](https://wellcomecollection.org/works/ngc284xh) | Cut out, turned into a soft one-colour print for the yellow paper |
-| Print of melons | after H. Briscoe, about 1870 | [Honeydew melon and watermelon](https://wellcomecollection.org/works/nyv28thf) | Cut out, turned into a soft one-colour print for the yellow paper |
-| Print of pomegranate flowers | after M. Burnett, about 1853 | [Pomegranate (Punica granatum): flowering stem](https://wellcomecollection.org/works/y564gtn9) | Cut out, turned into a soft one-colour print for the yellow paper |
+## Plants on the paper
+
+The plants on the paper are cut from old botanical plates in the [Wellcome Collection](https://wellcomecollection.org), marked public domain. We softened them to two quiet colours.
+
+| Plant | By | Work |
+| --- | --- | --- |
+| Aubergine | after H. Briscoe, about 1870 | [Aubergine or egg plant (Solanum melongena)](https://wellcomecollection.org/works/aqdcr9mg) |
+| Chilli | unknown artist | [Capsicum annuum: fruiting stem](https://wellcomecollection.org/works/uhpbxjz9) |
+| Radish | M. Bouchard, 1770s | [Radish (Raphanus sativus L.)](https://wellcomecollection.org/works/yaf2363w) |
+| Cucumber | unknown artist, 1772 | [Cucumber (Cucumis sativus L.)](https://wellcomecollection.org/works/zxmzf6d5) |
+| Bitter gourd | unknown artist, 1772 | [Balsam apple (Momordica balsamina L.)](https://wellcomecollection.org/works/ngc284xh) |
+| Melons | after H. Briscoe, about 1870 | [Honeydew melon and watermelon](https://wellcomecollection.org/works/nyv28thf) |
+| Pomegranate flowers | after M. Burnett, about 1853 | [Pomegranate (Punica granatum): flowering stem](https://wellcomecollection.org/works/y564gtn9) |
+| Mango | P. Depannemaeker after Berthe Hoola van Nooten, about 1885 | [Mango (Mangifera indica L.): fruiting branch](https://wellcomecollection.org/works/pqrv2yhy) |
+| Cotton | after M. Burnett, about 1853 | [Cotton tree (Gossypium herbaceum): flower, fruits and seed](https://wellcomecollection.org/works/w84d5w88) |
 
 ## Typefaces
 
-Anek by Ek Type (The Anek Project Authors), Noto Naskh Arabic (The Noto Project Authors), and for headings Yatra One, Atma, Arima, Akaya Telivigala, Akaya Kanadaka, Farsan (Pooja Saxena) and Langar (The Langar Project Authors), all under the SIL Open Font License 1.1. The files in `frontend/fonts` are smaller versions with fewer weights and widths; `names-*.woff2` hold only the letters of the language names.
+Anek by Ek Type (The Anek Project Authors), Noto Naskh Arabic (The Noto Project Authors), and for headings Gloock in English (The Gloock Project Authors), Tiro (The Indigo Project Authors, Tiro Typeworks) and Noto Serif for Malayalam, Gujarati and Odia. The name Verdia is drawn from Gloock, with a tall V. All are under the SIL Open Font License 1.1. The files in `frontend/fonts` are smaller versions with fewer weights and widths; `names-*.woff2` hold only the letters of the language names.
