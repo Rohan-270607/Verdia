@@ -492,6 +492,16 @@ header {
 [data-view='home'] #brand img {
   height: var(--name);
 }
+/* while the language or the farm is being chosen, the name waits small in the bar, in line with the choices */
+body[data-view='home']:has(#choose:not([hidden])) header {
+  padding-inline: max(18px, calc(50vw - 560px));
+}
+body[data-view='home']:has(#choose:not([hidden])) #brand {
+  position: static;
+}
+body[data-view='home']:has(#choose:not([hidden])) #brand img {
+  height: calc(var(--top) - 30px);
+}
 #tools {
   display: flex;
   align-items: center;
