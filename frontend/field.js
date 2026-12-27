@@ -1535,7 +1535,11 @@ gl_FragColor=vec4(fogged(lit(c,N,V,1.,mix(.06,1.,sh),vL*.6,.1)),a);${OUT}}`,
     camera.aspect = W / H;
     camera.updateProjectionMatrix();
   }
-  const ro = new ResizeObserver(size);
+  // a new size wipes the canvas, so the picture is drawn again before the screen can show it empty
+  const ro = new ResizeObserver(() => {
+    size();
+    if (ready && !document.hidden && canvas.offsetParent) draw();
+  });
   ro.observe(canvas.parentElement);
   size();
   useLand('coast', 'rice');
@@ -1685,26 +1689,26 @@ gl_FragColor=vec4(fogged(lit(c,N,V,1.,mix(.06,1.,sh),vL*.6,.1)),a);${OUT}}`,
     density = i || LEVELS.length < 2 ? 1 : 0.7;
     size();
     water.getRenderTarget().setSize(...(dpr < 1 ? [720, 405] : [1024, 576]));
+    draw();
   }
-  // slow at full sharpness? Look how fast the simplest picture runs, then climb back up as long as it stays about that fast.
+  // slow at full sharpness? Look how fast the simplest picture runs, then go once to the sharpest one that should stay about that fast.
   // Some screens and power savers never go past 30 pictures a second, and there a softer picture would gain nothing.
   function judge(s) {
+    const top = LEVELS.length - 1;
     if (tune.step === 'start') {
-      if (s < 0.0205) tune.step = 'watch';
-      else if (tune.at) {
+      if (s < 0.0205 || !tune.at) tune.step = 'watch';
+      else {
+        tune.full = s;
         tune.step = 'floor';
         level(0);
       }
     } else if (tune.step === 'floor') {
       tune.best = Math.max(0.0235, s * 1.12);
-      tune.step = 'climb';
-      level(Math.min(LEVELS.length - 1, s > 0.028 && s < 0.0375 ? LEVELS.length - 1 : 1));
-    } else if (tune.step === 'climb') {
-      if (s > tune.best) {
-        tune.step = 'watch';
-        if (tune.at) level(tune.at - 1);
-      } else if (tune.at < LEVELS.length - 1) level(tune.at + 1);
-      else tune.step = 'watch';
+      tune.step = 'watch';
+      let to = s > 0.028 && s < 0.0375 && tune.full < s * 1.2 ? top : 0;
+      if (!to)
+        while (to < top && s + ((tune.full - s) * (LEVELS[to + 1] ** 2 - LEVELS[0] ** 2)) / (LEVELS[top] ** 2 - LEVELS[0] ** 2) <= tune.best) to++;
+      if (to) level(to);
     } else if (s > Math.max(0.03, tune.best * 1.35) && tune.at) level(tune.at - 1);
   }
   // straight back on the ground, whatever the map was doing
