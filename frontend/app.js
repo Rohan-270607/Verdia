@@ -1,4 +1,4 @@
-// Verdia app. Four menus and a home screen around one 3D field. Words are in text.js, answers come from api.js.
+// Verdia app. Four menus and a home screen around one 3D field. The crop plan starts with choosing a crop, and offers Best crops there too. Words are in text.js, answers come from api.js.
 import { LANGS, RTL, T, PLACE_NAMES } from './text.js';
 import { ask, askPlan, liveWeather, states as statesData, prepare } from './api.js';
 import { speak, stop } from './speak.js';
@@ -599,6 +599,7 @@ function choose() {
     ['allcrops', 'crop'],
   ])
     $(i).hidden = step != s;
+  $('suggest').hidden = step != 'crop';
   $('close').textContent = step == 'state' ? x.regionsBack : x.close;
   $('close').hidden = step != 'state' && !picked;
   if (step == 'lang')
@@ -666,8 +667,30 @@ const back = () => {
   else if (step == 'region' && adding && picked) {
     adding = false;
     go('farms');
-  } else if (picked) shut();
+  } else if (step == 'crop' && history.state?.pick) history.back();
+  else if (picked) shut();
 };
+// the crop plan opens by asking which crop. The browser's Back button closes the question again
+function pickCrop() {
+  if (!$('choose').hidden) return;
+  if (view != 'plan')
+    try {
+      history.pushState({ v: view, pick: true }, '');
+    } catch {}
+  open('crop');
+}
+// a chosen crop opens its plan
+function planFor(c) {
+  if (isUp()) {
+    field.home();
+    setUp(false);
+  }
+  setCrop(c);
+  visit('plan');
+  q('[data-page=plan]').scrollTop = 0;
+  scrollTo(0, 0);
+  $('crop').focus({ preventScroll: true });
+}
 
 // ---- drawing the open menu ----
 function show(now = true) {
@@ -726,6 +749,7 @@ function visit(v, remember = true) {
 addEventListener('popstate', e => {
   if (!$('choose').hidden && picked) shut();
   visit(e.state?.v || 'home', false);
+  if (e.state?.pick) open('crop');
 });
 // short fade while a new landscape or crop is built
 let job = 0;
@@ -772,7 +796,7 @@ function lines() {
   const x = t(),
     words = e => (e.innerText || '').trim().replace(/([:.।۔?…])?\s*\n\s*/g, (_, end) => (end ? end + ' ' : ', ')),
     pick = s => [...all(s)].filter(e => e.offsetParent).map(words);
-  if (!$('choose').hidden) return [words($('ct')), ...pick('#regions b, #states button, #langs b, #farms b, #allcrops button')];
+  if (!$('choose').hidden) return [words($('ct')), ...pick('#suggest, #regions b, #states button, #langs b, #farms b, #allcrops button')];
   if (view == 'home') return [...pick('#top .line'), ...pick('#cards button')];
   if (view == 'farm')
     return [
@@ -810,7 +834,8 @@ $('brand').onclick =
   $('cards').onclick =
     e => {
       const v = tap(e)?.dataset.view;
-      if (v) visit(v);
+      if (v == 'plan') pickCrop();
+      else if (v) visit(v);
     };
 $('mine').onclick = () => open('farms');
 $('where').onclick = () => open('region');
@@ -893,8 +918,13 @@ $('allcrops').onclick = e => {
   const c = tap(e)?.dataset.crop;
   if (c) {
     shut();
-    setCrop(c);
+    planFor(c);
   }
+};
+$('suggest').onclick = () => {
+  shut();
+  visit('best');
+  $('besttitle').focus({ preventScroll: true });
 };
 $('close').onclick = back;
 $('choose').addEventListener('keydown', e => {
@@ -912,13 +942,8 @@ $('list').onclick =
   $('plan').onclick =
     e => {
       const d = tap(e)?.dataset;
-      if (d?.crop) {
-        setCrop(d.crop);
-        visit('plan');
-        q('[data-page=plan]').scrollTop = 0;
-        scrollTo(0, 0);
-        $('crop').focus({ preventScroll: true });
-      } else if (d?.season) {
+      if (d?.crop) planFor(d.crop);
+      else if (d?.season) {
         season = +d.season;
         drawPlan();
         q(`[data-season="${season}"]`).focus();

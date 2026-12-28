@@ -82,7 +82,13 @@ def settle(page, lang, region, state):
 
 
 def menu(page, name):
-    page.click(f"#{'cards' if page.is_visible('#cards') and name != 'home' else 'menu'} [data-view={name}]") if not (name == "home" and page.is_visible("#cards")) else None
+    """The crop plan asks for a crop first."""
+    at_home = page.is_visible("#cards")
+    if not (name == "home" and at_home):
+        page.click(f"#{'cards' if at_home else 'menu'} [data-view={name}]")
+    if name == "plan":
+        assert page.is_visible("#suggest") and page.locator("#allcrops button").count() == 26
+        page.click("#allcrops [aria-pressed=true]")
     assert page.locator(".page:visible").count() == 1 and page.is_visible(f"[data-page={name}]")
 
 
@@ -110,7 +116,7 @@ def test_laptop_journey(server, browser):
     page = visit(browser, 1280, 760)
     shot(page, "01-language")
     settle(page, "en", "east", "WB")
-    assert page.inner_text("#homename").endswith("behind the plough") and page.inner_text("#verseby") == "Tirukkural, 1031" and page.locator("#cards button").count() == 4
+    assert page.inner_text("#homename").endswith("behind the plough") and page.inner_text("#verseby") == "Tirukkural, 1031" and page.locator("#cards button").all_inner_texts() == ["My farm", "Best crops", "Crop plan", "Field view"]
     shot(page, "02-home")
     page.click("#cards [data-view=farm]")
     assert page.inner_text("#mine b") == "West Bengal"
@@ -382,7 +388,7 @@ def test_reading_stops_when_asked(server, browser):
     page = visit(browser, 1280, 760, VOICES % ("[{lang:'en-IN'}]", 400))
     settle(page, "en", "north", "PB")
     menu(page, "farm")
-    for stop in ("#say", "#menu [data-view=best]"):
+    for stop in ("#say", "#menu [data-view=field]"):
         page.click("#say")
         until(page, "()=>said.at(-1)!='stop'&&said.length")
         page.click(stop)
@@ -504,6 +510,43 @@ def test_pointing_at_a_button_moves_the_painting(server, browser):
     page.emulate_media(reduced_motion="reduce")
     page.wait_for_timeout(1500)
     assert page.evaluate(at) == "none"
+
+
+def test_a_crop_is_chosen_before_its_plan(server, browser):
+    page = visit(browser, 1280, 760, SAVED % ("PB", "wheat", "en"))
+    # the plan stays out of sight until a crop is chosen, and closing the question changes nothing
+    page.click("#cards [data-view=plan]")
+    assert page.inner_text("#ct") == "Choose a crop" and page.is_hidden("[data-page=plan]") and "Three crops that suit your farm" in page.inner_text("#suggest")
+    page.click("#close")
+    page.wait_for_selector("#choose", state="hidden")
+    assert page.is_visible("#cards")
+    page.click("#cards [data-view=plan]")
+    page.keyboard.press("Escape")
+    page.wait_for_selector("#choose", state="hidden")
+    page.click("#cards [data-view=plan]")
+    page.click("#allcrops [data-crop=rice]")
+    assert "When to sow" in plan(page) and page.inner_text("#crop b") == "Rice"
+    # the browser's Back button goes back one step at a time: plan, question, home
+    page.go_back()
+    assert page.is_visible("#allcrops")
+    page.go_back()
+    assert page.is_hidden("#choose") and page.is_visible("#cards")
+    # not sure which crop? best crops is there, and its cards open a plan
+    page.click("#cards [data-view=plan]")
+    page.click("#suggest")
+    assert len(results(page)) == 3 and page.get_attribute("#menu [data-view=best]", "aria-current") == "page"
+    page.click(".rec.top")
+    assert "When to sow" in plan(page)
+    # asked again from the menu, also from the map over the fields
+    menu(page, "field")
+    until(page, "()=>document.body.classList.contains('open')")
+    page.click("#lift")
+    page.click("#menu [data-view=plan]")
+    page.click("#allcrops [data-crop=cotton]")
+    assert page.inner_text("#crop b") == "Cotton" and "When to sow" in plan(page) and not page.evaluate("()=>document.body.classList.contains('up')")
+    # only the crop question offers best crops
+    page.click("#lang")
+    assert page.is_hidden("#suggest") and page.problems == []
 
 
 def test_nothing_covers_the_words_on_the_home_screen(server, browser):

@@ -8,7 +8,7 @@ Helps Indian farmers plan a farm, in 16 languages, around a 3D field they can wa
 |---|---|
 | **My farm** | Soil, weather wheels, live weather, a soil report, and up to 10 saved farms |
 | **Best crops** | The three best crops with risk, reasons and sowing months, and what changes if the rains fail |
-| **Crop plan** | For any of 26 crops: when to sow, what the soil needs, and what to grow after it |
+| **Crop plan** | Asks which of 26 crops first, then shows when to sow it, what the soil needs, and what to grow after it. Best crops is offered there too, for anyone who isn't sure |
 | **Field view** | Look all around, walk, and turn the season wheel to watch the crop grow. **See from above** lifts you up over a map of fields planted with the crops your state really grows. Tap a field to fly down into it |
 
 "Read aloud" reads any screen, for people who would rather listen.
